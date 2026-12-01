@@ -207,6 +207,8 @@ HTML;
 
             if ($nombre === '' || $fechaInicio === '') {
                 $error = 'El nombre y la fecha de inicio son obligatorios.';
+            } elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaInicio)) {
+                $error = 'La fecha de inicio debe tener formato AAAA-MM-DD.';
             } elseif (!in_array($estado, ['abierto', 'en_curso', 'finalizado'], true)) {
                 $error = 'Estado no válido.';
             } else {
@@ -254,6 +256,8 @@ HTML;
 
             if ($nombre === '' || $fechaInicio === '') {
                 $error = 'El nombre y la fecha de inicio son obligatorios.';
+            } elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaInicio)) {
+                $error = 'La fecha de inicio debe tener formato AAAA-MM-DD.';
             } elseif (!in_array($estado, ['abierto', 'en_curso', 'finalizado'], true)) {
                 $error = 'Estado no válido.';
             } else {

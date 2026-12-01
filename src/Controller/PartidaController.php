@@ -103,6 +103,8 @@ HTML;
 
             if ($torneoId <= 0 || $blancasId <= 0 || $negrasId <= 0) {
                 $error = 'Debes seleccionar el torneo y ambos jugadores.';
+            } elseif (!$this->torneoModel->getById($torneoId) || !$this->usuarioModel->getById($blancasId) || !$this->usuarioModel->getById($negrasId)) {
+                $error = 'El torneo o alguno de los jugadores seleccionados no existe.';
             } elseif ($blancasId === $negrasId) {
                 $error = 'El jugador de blancas y el de negras deben ser distintos.';
             } elseif (!in_array($resultado, ['pendiente', '1-0', '0-1', '1/2-1/2'], true)) {
@@ -160,6 +162,8 @@ HTML;
 
             if ($blancasId <= 0 || $negrasId <= 0) {
                 $error = 'Debes seleccionar ambos jugadores.';
+            } elseif (!$this->usuarioModel->getById($blancasId) || !$this->usuarioModel->getById($negrasId)) {
+                $error = 'Alguno de los jugadores seleccionados no existe.';
             } elseif ($blancasId === $negrasId) {
                 $error = 'El jugador de blancas y el de negras deben ser distintos.';
             } elseif (!in_array($resultado, ['pendiente', '1-0', '0-1', '1/2-1/2'], true)) {
