@@ -57,3 +57,23 @@ $consultas[] = "CREATE TABLE IF NOT EXISTS `partidas` (
         CONSTRAINT `fk_partidas_negras` FOREIGN KEY (`jugador_negras_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
         CONSTRAINT `fk_partidas_registrador` FOREIGN KEY (`registrado_por`) REFERENCES `users`(`id`) ON DELETE SET NULL
     ) ENGINE = InnoDB;";
+
+// Datos iniciales de ejemplo (usuarios de prueba, torneos, inscripciones y partidas)
+$passDemo = password_hash('123456', PASSWORD_DEFAULT);
+
+$consultas[] = "INSERT IGNORE INTO `users` (`id`, `login`, `name`, `surname1`, `surname2`, `email`, `password`, `rol`, `enabled`) VALUES
+        (1, 'magnus', 'Magnus', 'Carlsen', NULL, 'magnus@chesshub.local', '$passDemo', 'registrado', 1),
+        (2, 'judit', 'Judit', 'Polgar', NULL, 'judit@chesshub.local', '$passDemo', 'registrado', 1);";
+
+$consultas[] = "INSERT IGNORE INTO `torneos` (`id`, `nombre`, `descripcion`, `fecha_inicio`, `estado`, `creado_por`) VALUES
+        (1, 'Open de Primavera ChessHub', 'Torneo clásico a ritmo estándar abierto a todos los socios del club.', '2026-05-15', 'en_curso', NULL),
+        (2, 'Torneo Blitz Nocturno', 'Partidas rápidas de 3+2 minutos por jugador.', '2026-06-10', 'abierto', NULL);";
+
+$consultas[] = "INSERT IGNORE INTO `inscripciones` (`id`, `torneo_id`, `user_id`, `puntos`) VALUES
+        (1, 1, 1, 1.5),
+        (2, 1, 2, 0.5),
+        (3, 2, 1, 0.0);";
+
+$consultas[] = "INSERT IGNORE INTO `partidas` (`id`, `torneo_id`, `jugador_blancas_id`, `jugador_negras_id`, `resultado`, `pgn`, `registrado_por`) VALUES
+        (1, 1, 1, 2, '1-0', '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7', 1),
+        (2, 1, 2, 1, '1/2-1/2', '1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6', 2);";
